@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Posts</h1>
+
+{% for post in posts %}
+    <div class="card mb-4">
+        {% if post.imagen %}
+            <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}">
+        {% endif %}
+        <div class="card-body">
+            <h2 class="card-title h4">{{ post.titulo }}</h2>
+            <p class="text-muted">Por {{ post.autor.username }} · {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+            <p class="card-text">{{ post.contenido|truncatechars:150 }}</p>
+            <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary btn-sm">Leer más</a>
+        </div>
+    </div>
+{% empty %}
+    <p>Todavía no hay posts.</p>
+{% endfor %}
+{% endblock %}
