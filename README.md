@@ -76,4 +76,4 @@ La base de datos (`db.sqlite3`) y la carpeta `media/` no se incluyen en el repos
 
 ## Autor
 
-[Forero,Facundo Tadeo]
+Forero,Facundo Tadeo
